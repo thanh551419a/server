@@ -5,14 +5,14 @@ import java.net.*;
 import java.util.*;
 
 public class ClientHandler extends Thread {
-    private Socket socket;
-    private DataInputStream in;
-    private DataOutputStream out;
-    public String username;
+    private Socket socket;// Socket nhan tu player
+    private DataInputStream in; // Input 
+    private DataOutputStream out;// Output
+    public String username; // username
     private String currentRoom;
 
-    private Map<String, String> accounts;
-    private Map<String, RoomThread> rooms;
+    private Map<String, String> accounts; // Danh sach accout 
+    private Map<String, RoomThread> rooms;// danh sach phong
     private List<ClientHandler> activeClients;
 
     public ClientHandler(Socket socket, Map<String, String> accounts, Map<String, RoomThread> rooms, List<ClientHandler> activeClients) {
@@ -53,7 +53,7 @@ public class ClientHandler extends Thread {
                     return;
                 }
             }
-
+            // nghe msg tu nguoi choi 
             while (!socket.isClosed()) {
                 String msg = in.readUTF();
                 System.out.println("[" + username + "] gửi: " + msg);
@@ -103,7 +103,7 @@ public class ClientHandler extends Thread {
         } finally {
             removeActiveClient();
             if (currentRoom != null && rooms.containsKey(currentRoom)) {
-                rooms.get(currentRoom).removePlayer(this);
+                rooms.get(currentRoom).removePlayer(this);// goi den thread phong tuong ung de loai bo nguoi choi 
             }
             try {
                 socket.close();
